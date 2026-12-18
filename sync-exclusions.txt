@@ -1,0 +1,27 @@
+# ONEFIVE -> ONETB sync exclusions (rsync --exclude-from format).
+# Canonical exclusion list for the weekly Sunday 3 AM mirror.
+# The sync job MUST consume this file, e.g.:
+#   rsync -rt --modify-window=2 \
+#     --exclude-from=/home/avanek/onetb-onefive-sync/sync-exclusions.txt \
+#     /media/onefive/ /media/onetb/
+# Patterns are relative to the transfer root (/media/onefive/).
+# A leading "/" anchors a pattern to that root.
+
+# Scratch / temp trees on ONEFIVE (never mirrored)
+_TEMP/
+09. Movies-TEMP/
+
+# OS metadata / system junk
+.Spotlight-V100/
+.fseventsd/
+System Volume Information/
+$RECYCLE.BIN/
+.DS_Store
+._*
+
+# Exact-file exclusion, Andrew's decision Dec 18, 2026:
+# The rescued Super Smash Bros Ultimate OST MP3 lives on ONEFIVE only
+# (ONEFIVE is source of truth; the ONETB copy was deleted Dec 18, 2026).
+# Do not recopy it to ONETB. The canonical Opus OST in the same folder
+# is NOT excluded and mirrors normally.
+/00. All Music Playlists Revamped LOCAL/VGM - Full/Super Smash Bros Ultimate OST.mp3
